@@ -116,8 +116,15 @@ async def get_chapters(db: Session = Depends(get_db)):
 
 - **Description**: Defined with SQLAlchemy and represent tables in the database.
 - **Organization**:
-  - Located in `Services/database.py`.
-  - Each model is a class that inherits from `Base`.
+Three files manage our SQLAlchemy database structure:
+
+```
+base.py      # Defines declarative Base
+models.py    # Inherits Base for model definitions
+database.py  # Manages DB connection and sessions
+```
+Key dependencies: `base.py` -> `models.py`, `database.py`  
+This prevents circular imports while keeping database logic organized.
 
 **Example of a Simple Database Model**:
 
