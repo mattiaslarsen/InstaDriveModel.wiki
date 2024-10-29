@@ -1,4 +1,41 @@
 # Architecture Document for Generative AI
+updates:
+## Path Management
+
+### Rules
+
+1. Add the file path and filename as a comment at the top of every file.
+2. Use `paths.py` to manage paths dynamically and avoid hardcoding.
+
+**paths.py**:
+
+```python
+# paths.py
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+
+SERV_DIR = ROOT / "Services"
+TEST_DIR = ROOT / "Tests"
+DATA_DIR = ROOT / "Data"
+
+def service_file(filename: str) -> Path:
+    return SERV_DIR / filename
+
+def test_file(filename: str) -> Path:
+    return TEST_DIR / filename
+
+def data_file(filename: str) -> Path:
+    return DATA_DIR / filename
+```
+
+## Database Environment
+
+# Load DATABASE_URL from .env/secrets, exit if missing. For SQLite DBs, ensure correct directory path
+DATABASE_URL = os.getenv('DATABASE_URL')  # Add to .env or secrets
+if not DATABASE_URL: sys.exit("Error: Set DATABASE_URL in .env")
+if DATABASE_URL.startswith('sqlite:///'): DATABASE_URL = f'sqlite:///{DATA_DIR/Path(DATABASE_URL[10:]).name}'
+
 
 This document describes the application architecture with a focus on frameworks, code structure, and conventions that are relevant for generating new code within the application framework. It is specifically aimed at assisting a generative AI in understanding the architecture to extend the codebase.
 
@@ -102,40 +139,6 @@ class Chapter(Base):
 - **Type Annotations**: Consistently used for better readability and type checking.
 - **Dependency Injection**: Used to manage database sessions and other resources effectively.
 - **Exception Handling**: `HTTPException` is used to handle errors in API endpoints.
-
-
-## Path Management
-
-To manage file paths in a consistent manner and avoid issues with locating resources, we follow these rules:
-
-### Path Handling Rules
-
-- **Rule 1**: Always specify the file path and filename as a comment at the top of every file. This helps avoid misunderstandings between humans and generative AI about file locations.
-- **Rule 2**: Use `paths.py` to handle complex paths and avoid hardcoding directory structures.
-
-**paths.py**:
-
-```python
-from pathlib import Path
-
-# Root directory for the project (this file is located in the root directory)
-ROOT = Path(__file__).parent
-
-# Subdirectories within the project
-SERV_DIR = ROOT / "Services"
-TEST_DIR = ROOT / "Tests"
-DATA_DIR = ROOT / "Data"
-
-# Functions to get dynamic paths for specific files in each directory
-def service_file(filename: str) -> Path:
-    return SERV_DIR / filename
-
-def test_file(filename: str) -> Path:
-    return TEST_DIR / filename
-
-def data_file(filename: str) -> Path:
-    return DATA_DIR / filename
-
 
 ## Implementation Examples
 
