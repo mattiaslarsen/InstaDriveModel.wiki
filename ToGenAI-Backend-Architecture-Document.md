@@ -103,6 +103,40 @@ class Chapter(Base):
 - **Dependency Injection**: Used to manage database sessions and other resources effectively.
 - **Exception Handling**: `HTTPException` is used to handle errors in API endpoints.
 
+
+## Path Management
+
+To manage file paths in a consistent manner and avoid issues with locating resources, we follow these rules:
+
+### Path Handling Rules
+
+- **Rule 1**: Always specify the file path and filename as a comment at the top of every file. This helps avoid misunderstandings between humans and generative AI about file locations.
+- **Rule 2**: Use `paths.py` to handle complex paths and avoid hardcoding directory structures.
+
+**paths.py**:
+
+```python
+from pathlib import Path
+
+# Root directory for the project (this file is located in the root directory)
+ROOT = Path(__file__).parent
+
+# Subdirectories within the project
+SERV_DIR = ROOT / "Services"
+TEST_DIR = ROOT / "Tests"
+DATA_DIR = ROOT / "Data"
+
+# Functions to get dynamic paths for specific files in each directory
+def service_file(filename: str) -> Path:
+    return SERV_DIR / filename
+
+def test_file(filename: str) -> Path:
+    return TEST_DIR / filename
+
+def data_file(filename: str) -> Path:
+    return DATA_DIR / filename
+
+
 ## Implementation Examples
 
 ### Create a New Database Model
