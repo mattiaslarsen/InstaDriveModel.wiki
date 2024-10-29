@@ -1,5 +1,26 @@
 # Architecture Document for Generative AI
-updates:
+
+## Table of Contents
+
+1. [Overview](#overview)
+2. [Path Management](#path-management)
+   - [Rules](#rules)
+3. [Database Environment](#database-environment)
+4. [Frameworks and Libraries](#frameworks-and-libraries)
+   - [FastAPI](#fastapi)
+   - [SQLAlchemy](#sqlalchemy)
+5. [Application Structure](#application-structure)
+   - [Routers](#routers)
+   - [Database Models](#database-models)
+6. [Code Style and Conventions](#code-style-and-conventions)
+7. [Implementation Examples](#implementation-examples)
+   - [Create a New Database Model](#create-a-new-database-model)
+   - [Create a New Router](#create-a-new-router)
+
+## Overview
+
+The application is a web service built with Python, using **FastAPI** to create API endpoints and **SQLAlchemy** for database management. It is designed to be modular and easy to maintain, with clear conventions for code style and organization.
+
 ## Path Management
 
 ### Rules
@@ -31,34 +52,13 @@ def data_file(filename: str) -> Path:
 
 ## Database Environment
 
-# Load DATABASE_URL from .env/secrets, exit if missing. For SQLite DBs, ensure correct directory path
+Load DATABASE_URL from .env/secrets, exit if missing. For SQLite DBs, ensure correct directory path:
+
+```python
 DATABASE_URL = os.getenv('DATABASE_URL')  # Add to .env or secrets
 if not DATABASE_URL: sys.exit("Error: Set DATABASE_URL in .env")
 if DATABASE_URL.startswith('sqlite:///'): DATABASE_URL = f'sqlite:///{DATA_DIR/Path(DATABASE_URL[10:]).name}'
-
-
-This document describes the application architecture with a focus on frameworks, code structure, and conventions that are relevant for generating new code within the application framework. It is specifically aimed at assisting a generative AI in understanding the architecture to extend the codebase.
-
-## Contents
-
-1. [Overview](#overview)
-2. [Frameworks and Libraries](#frameworks-and-libraries)
-   - [FastAPI](#fastapi)
-   - [SQLAlchemy](#sqlalchemy)
-3. [Application Structure](#application-structure)
-   - [Routers](#routers)
-   - [Database Models](#database-models)
-4. [Code Style and Conventions](#code-style-and-conventions)
-5. [Implementation Examples](#implementation-examples)
-   - [Create a New Database Model](#create-a-new-database-model)
-   - [Create a New Router](#create-a-new-router)
-6. [Conclusion](#conclusion)
-
----
-
-## Overview
-
-The application is a web service built with Python, using **FastAPI** to create API endpoints and **SQLAlchemy** for database management. It is designed to be modular and easy to maintain, with clear conventions for code style and organization.
+```
 
 ## Frameworks and Libraries
 
@@ -223,14 +223,4 @@ from Services.customer_router import router as customer_router
 app.include_router(customer_router, prefix="/customer", tags=["customer"])
 ```
 
-## Conclusion
-
-By following the above structure and conventions, you can easily add new domain components to the application. This document provides the necessary information for a generative AI to understand how to:
-
-- Define new database models using SQLAlchemy.
-- Create new API routers with FastAPI.
-- Use Pydantic for data validation and serialization.
-- Handle dependencies and exceptions to maintain code quality.
-
-This streamlined document is specifically focused on helping a generative AI understand how to generate and integrate new code seamlessly with the existing application.
-
+This document describes the application architecture with a focus on frameworks, code structure, and conventions that are relevant for generating new code within the application framework. It is specifically aimed at assisting a generative AI in understanding the architecture to extend the codebase.
